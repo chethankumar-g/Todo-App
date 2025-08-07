@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Welcome - ToDo App{% endblock %}
+
+{% block content %}
+  <h1><i class="fas fa-check-circle"></i> Welcome to the ToDo App</h1>
+  <p>Manage your daily tasks with simplicity and efficiency.</p>
+
+  <section class="info">
+    <h2><i class="fas fa-info-circle"></i> About ToDo Apps</h2>
+    <p>
+      ToDo applications are tools designed to help individuals manage their tasks and stay organized.
+      They're essential for personal productivity in both personal and professional environments.
+    </p>
+
+    <h3><i class="fas fa-history"></i> A Brief History</h3>
+    <p>
+      The concept of to-do lists dates back centuries, but digital versions emerged in the early 2000s.
+      Apps like Wunderlist, Todoist, and Microsoft To Do revolutionized task tracking.
+    </p>
+
+    <h3><i class="fas fa-bolt"></i> Why Use a ToDo App?</h3>
+    <ul>
+      <li>Stay organized and focused.</li>
+      <li>Break down large goals into smaller tasks.</li>
+      <li>Track deadlines and priorities easily.</li>
+      <li>Access your tasks from any device.</li>
+    </ul>
+
+  </section>
+{% endblock %}

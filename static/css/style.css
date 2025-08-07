@@ -1,0 +1,307 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+body {
+  background-image: url('https://www.transparenttextures.com/patterns/wood.png');
+  background-color: #deb887;
+  background-repeat: repeat;
+  background-size: auto;
+  background-attachment: fixed;
+  color: #272727;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+}
+
+.container {
+  margin: 20px auto;
+  padding: 40px 20px;
+  background-color: #ffff007c;
+  border: 2px solid #e8e58c;
+  box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.2);
+  max-width: 700px;
+  width: 90%;
+  border-radius: 12px;
+  box-sizing: border-box;
+  display: block;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 20px 10px;
+  }
+}
+
+.navbar {
+  width: 100%;
+  background-color: #fef48c2f;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-left, .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #000;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  color: #444;
+}
+
+.nav-icon-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 10px;
+}
+
+.theme-form {
+  display: inline;
+}
+
+.center-btn {
+  margin: 0 auto;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.btn, .submit-button, .todo-btn {
+  display: inline-block;
+  margin: 10px 0;
+  padding: 12px 24px;
+  background-color: #252525;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover, .submit-button:hover, .todo-btn:hover {
+  background-color: #ffff00bc;
+  color: #fff;
+  box-shadow: 0 0 10px #8758ff;
+}
+
+.todo-input, .inp {
+  margin: 10px 0;
+  height: 50px;
+  width: 100%;
+  border-radius: 10px;
+  padding-left: 20px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #000;
+  background-color: #ffffff30;
+  border: 2px solid rgba(10, 10, 10, 0.5);
+  box-sizing: border-box;
+}
+
+.todo-input::placeholder, .inp::placeholder {
+  color: #000;
+}
+
+.field {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  font-size: 16px;
+}
+
+.field b {
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #272727;
+}
+
+.signup-login {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.signup-box, .signup-box1 {
+  background-color: #e0d847be;
+  padding: 20px;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 25px;
+  box-shadow: 0 0 10px rgba(49, 45, 45, 0.5);
+}
+
+.signup-box1 {
+  background-color: #ffffff30;
+}
+
+.heading, h1 {
+  font-size: 40px;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+  text-align: center;
+}
+
+.line {
+  margin: 20px 0;
+  height: 1px;
+  width: 100%;
+  border: none;
+  background-color: #ffffff;
+}
+
+.Todo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffff00a9;
+  padding: 10px;
+  border-radius: 5px;
+  margin: 10px 0;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.todo-green {
+  background-color: green;
+}
+.todo-red {
+  background-color: red;
+}
+.completed {
+  color: #c5aeff;
+  text-decoration: line-through;
+}
+
+.scr {
+  overflow-y: auto;
+  max-height: 500px;
+}
+.scr::-webkit-scrollbar {
+  width: 0;
+}
+
+a {
+  text-decoration: none;
+  color: #000;
+  font-size: 20px;
+  font-weight: 500;
+  margin: 10px;
+}
+
+a:hover {
+  color: #ffff00bc;
+}
+
+body.dark {
+  background-color: #4a3f30;
+  background-image: url('../images/wood.png');
+  color: #f5f5f5;
+}
+
+body.dark .container {
+  background-color: #3e3b2f;
+  border: 1px solid #5e5a4a;
+  box-shadow: 3px 5px 15px rgba(0, 0, 0, 0.6);
+}
+
+body.dark .btn,
+body.dark .submit-button,
+body.dark .todo-btn {
+  background-color: #4a4a3a;
+  border: 1px solid #5a5a5a;
+  color: #f0f0f0;
+}
+
+body.dark .btn:hover,
+body.dark .submit-button:hover,
+body.dark .todo-btn:hover {
+  background-color: #666600;
+  color: #fff;
+}
+
+body.dark input.inp,
+body.dark input.todo-input {
+  background-color: #333;
+  border: 1px solid #555;
+  color: #f0f0f0;
+}
+
+body.dark input::placeholder,
+h1.dark {
+  color: #aaa;
+}
+
+body.dark .navbar {
+  background-color: #3a34281e;
+}
+
+body.dark a {
+  color: #ddd;
+}
+
+body.dark a:hover {
+  color: #ffff00bc;
+}
+
+body.dark .Todo.todo-green {
+  background-color: #2e7d32;
+}
+body.dark .Todo.todo-red {
+  background-color: #b71c1c;
+}
+body.dark .Todo {
+  color: #fff;
+}
+body.dark .completed {
+  color: #a189ff;
+}
+
+body.dark .field b {
+  color: #f0f0f0;
+}
+
+body.dark .signup-box,
+body.dark .signup-box1 {
+  background-color: #3a3a3a;
+  border: 1px solid #555;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Edit Task - Django ToDo App{% endblock %}
+
+{% block content %}
+  <div class="signup-login">
+    <div>
+      <h1>Hello {{ user|upper }}</h1>
+
+      <div class="signup-box scr">
+        <div class="heads">
+          <div class="heading">Edit your task name</div>
+          <div class="anca">
+            <a href="/signout"><i class="fa-solid fa-right-from-bracket"></i></a>
+          </div>
+        </div>
+
+        <form method="POST">
+          {% csrf_token %}
+          <input
+            type="text"
+            name="title"
+            required
+            class="todo-input inp"
+            placeholder="What is the task today?"
+            value="{{ obj.title }}"
+          />
+          <input class="submit-button" type="submit" value="Update Task" />
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/todo.js' %}"></script>
+{% endblock %}

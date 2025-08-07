@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Your ToDos - Django App{% endblock %}
+
+{% block content %}
+  <div class="signup-login">
+    <div>
+      <h1>Hello {{ user }}</h1>
+
+      <div class="signup-box scr">
+        <div class="heads">
+          <div class="heading">Get Things Done?</div>
+          <div class="anca">
+            <a href="/signout"><i class="fa-solid fa-right-from-bracket"></i></a>
+          </div>
+        </div>
+
+        <form method="POST">
+          {% csrf_token %}
+          <input type="text" name="title" required class="todo-input inp" placeholder="What is the task today?">
+          <input type="submit" class="submit-button" value="Add Task">
+        </form>
+
+        {% for todo in res %}
+        <div class="Todo clickable-div {% if todo.status %}todo-green{% else %}todo-red{% endif %}">
+          <p class="{% if todo.status %}completed{% endif %}">{{ todo.title }}</p>
+          <div>
+            <a href="/edit_todo/{{ todo.slno }}"><i class="fa-solid fa-pen-to-square"></i></a>
+            <a href="/delete_todo/{{ todo.slno }}"><i class="fa-solid fa-trash"></i></a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/todo.js' %}"></script>
+{% endblock %}
