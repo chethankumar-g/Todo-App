@@ -1,41 +1,187 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Your ToDos - Django App{% endblock %}
+{% block title %}Your ToDos - Stylish App{% endblock %}
 
 {% block content %}
-  <div class="signup-login">
-    <div>
-      <h1>Hello {{ user }}</h1>
+<div class="todo-wrapper">
+  <div class="welcome-header text-center mb-4">
+    <h1>Welcome, <span class="username">{{ user }}</span> 👋</h1>
+    <p>Ready to tackle your tasks?</p>
+  </div>
 
-      <div class="signup-box scr">
-        <div class="heads">
-          <div class="heading">Get Things Done?</div>
-          <div class="anca">
-            <a href="/signout"><i class="fa-solid fa-right-from-bracket"></i></a>
-          </div>
-        </div>
+  <div class="todo-card">
+    <form method="POST" class="todo-form d-flex mb-4">
+      {% csrf_token %}
+      <input type="text" name="title" class="form-control me-2" placeholder="What’s on your mind?" required />
+      <button type="submit" class="btn btn-add-task"><i class="fas fa-plus-circle"></i> Add Task</button>
+    </form>
 
-        <form method="POST">
-          {% csrf_token %}
-          <input type="text" name="title" required class="todo-input inp" placeholder="What is the task today?">
-          <input type="submit" class="submit-button" value="Add Task">
-        </form>
-
+    {% if res %}
+      <div class="task-list">
         {% for todo in res %}
-        <div class="Todo clickable-div {% if todo.status %}todo-green{% else %}todo-red{% endif %}">
-          <p class="{% if todo.status %}completed{% endif %}">{{ todo.title }}</p>
-          <div>
-            <a href="/edit_todo/{{ todo.slno }}"><i class="fa-solid fa-pen-to-square"></i></a>
-            <a href="/delete_todo/{{ todo.slno }}"><i class="fa-solid fa-trash"></i></a>
+        <div class="task-item {% if todo.status %}done{% endif %} p-3 mb-3 rounded d-flex justify-content-between align-items-center">
+          <div class="task-title {% if todo.status %}text-decoration-line-through text-muted{% endif %}">
+            <i class="fas fa-check-circle me-2 text-success"></i> {{ todo.title }}
+          </div>
+          <div class="task-actions">
+            <a href="/edit_todo/{{ todo.slno }}" class="btn btn-sm btn-outline-primary me-2" title="Edit">
+              <i class="fas fa-edit"></i>
+            </a>
+            <a href="/delete_todo/{{ todo.slno }}" class="btn btn-sm btn-outline-danger" title="Delete">
+              <i class="fas fa-trash-alt"></i>
+            </a>
           </div>
         </div>
         {% endfor %}
       </div>
-    </div>
+    {% else %}
+      <div class="alert alert-info text-center mt-4">You have no tasks yet. Start by adding one above! 🚀</div>
+    {% endif %}
   </div>
+</div>
+
+<style>
+  :root {
+    --accent: #ff9800; /* orange for light theme */
+  }
+
+  .dark {
+    --accent: #ff9800; /* orange stays in dark mode */
+  }
+
+  .todo-wrapper {
+    max-width: 720px;
+    margin: auto;
+    padding: 40px 20px;
+  }
+
+  .welcome-header h1 {
+    font-weight: bold;
+    font-size: 2rem;
+    color: var(--accent);
+  }
+
+  /* Username color rules */
+  .welcome-header .username {
+    color: #000; /* light mode */
+  }
+
+  .dark .welcome-header .username {
+    color: var(--accent); /* dark mode - orange */
+  }
+
+  .todo-form input {
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px;
+    background: white;
+    color: #000;
+  }
+
+  .dark .todo-form input {
+    background: #222;
+    color: white;
+    border-color: #aaa;
+  }
+
+  .btn-add-task {
+    background-color: var(--accent);
+    color: black;
+    font-weight: 600;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    transition: 0.3s ease;
+  }
+
+  .btn-add-task:hover {
+    background-color: #e65100;
+    color: #fff;
+  }
+
+  .task-title {
+    font-size: 1.1rem;
+    color: #000; /* default for light mode */
+  }
+
+  .task-item {
+    background-color: #ffffff;
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+  }
+
+  .task-item:hover {
+    background-color: #fff5e6;
+  }
+
+  /* --- Dark Mode Fixes for Visibility --- */
+  .dark .task-item {
+    background-color: #1a1a1a;
+    color: #eee;
+    border-color: #555;
+  }
+
+  .dark .task-item:hover {
+    background-color: #2a2a2a;
+  }
+
+  .dark .task-title {
+    color: #fff; /* bright white for normal tasks */
+  }
+
+  .dark .task-title.text-muted {
+    color: #ccc !important; /* light grey for completed tasks */
+  }
+
+  .dark .task-title i {
+    color: var(--accent); /* keep icon visible */
+  }
+
+  .dark .btn-outline-primary,
+  .dark .btn-outline-danger {
+    border-color: #aaa;
+    color: #ccc;
+  }
+
+  .dark .btn-outline-primary:hover,
+  .dark .btn-outline-danger:hover {
+    background-color: #222;
+    color: #fff;
+  }
+
+  @media (max-width: 600px) {
+    .todo-form {
+      flex-direction: column;
+    }
+
+    .todo-form input {
+      margin-bottom: 10px;
+    }
+
+    .task-item {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .task-actions {
+      margin-top: 10px;
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+    }
+  }
+</style>
 {% endblock %}
 
 {% block scripts %}
-  <script src="{% static 'js/todo.js' %}"></script>
+<script src="{% static 'js/todo.js' %}"></script>
 {% endblock %}
+
+
+
+
+
+
+

@@ -4,39 +4,142 @@
 {% block title %}Login - Django ToDo App{% endblock %}
 
 {% block content %}
-  <div class="signup-login">
-    <div class="signup-box1">
-      <form method="POST">
-        {% csrf_token %}
-        <h2>Login</h2>
-        <div class="line"></div>
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <form method="POST">
+      {% csrf_token %}
+      <h2 class="text-center mb-3"><i class="fas fa-user-circle"></i> Login</h2>
+      <hr class="mb-4" />
 
-        <div class="field">
-          <b>Username</b>
-          <input class="inp" type="text" name="name" required placeholder="Enter Your Username">
-        </div>
+      <div class="mb-3">
+        <label for="username" class="form-label"><b>Username</b></label>
+        <input type="text" id="username" name="name" class="form-control" placeholder="Enter Your Username" required>
+      </div>
 
-        <div class="field">
-          <b>Password</b>
-          <input class="inp" type="password" name="passwd" required placeholder="Enter Password">
-        </div>
+      <div class="mb-4">
+        <label for="password" class="form-label"><b>Password</b></label>
+        <input type="password" id="password" name="passwd" class="form-control" placeholder="Enter Password" required>
+      </div>
 
-        <div class="field">
-          <input class="submit-button" type="submit" value="Login">
-        </div>
+      <div class="d-grid">
+        <input type="submit" value="Login" class="btn btn-accent btn-block">
+      </div>
 
-        <div class="line"></div>
-        <div class="field" style="text-align: center;">
-          <b>Don't have an account?</b><br>
-          <a class="anc" href="/signup">Signup</a>
-        </div>
-      </form>
-    </div>
+      <hr />
+      <div class="text-center mt-2">
+        <b>Don't have an account?</b><br>
+        <a href="/signup" class="text-decoration-none text-info fw-bold">Signup here</a>
+      </div>
+    </form>
   </div>
+</div>
 
-  {% if msg == "fail" %}
-    <script>
-      window.alert("Login Unsuccessful. Check credentials and try again. Message: {{ msg }}");
-    </script>
-  {% endif %}
+{% if msg == "fail" %}
+<script>
+  setTimeout(() => {
+    alert("Login Unsuccessful. Check credentials and try again.");
+  }, 300);
+</script>
+{% endif %}
+
+<style>
+  :root {
+    --accent: #ff9800; /* Orange */
+    --accent-dark: #e65100; /* Darker orange for hover */
+  }
+
+  .auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f6d365, #fda085);
+    padding: 20px;
+  }
+
+  body.dark .auth-wrapper {
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    background-color: #ffffff;
+    color: #111;
+    backdrop-filter: blur(16px);
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  .dark .auth-card {
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+  }
+
+  .auth-card input {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 1rem;
+    color: #111;
+    width: 100%;
+  }
+
+  .auth-card input::placeholder {
+    color: #888;
+  }
+
+  .dark .auth-card input {
+    background-color: #2a2a2a;
+    border: 1px solid #555;
+    color: #f0f0f0;
+  }
+
+  .dark .auth-card input::placeholder {
+    color: #aaa;
+  }
+
+  /* Orange Button */
+  .btn-accent {
+    background-color: var(--accent);
+    color: white;
+    font-weight: bold;
+    border: none;
+    padding: 10px 0;
+    transition: background-color 0.3s ease;
+    border-radius: 8px;
+  }
+
+  .btn-accent:hover {
+    background-color: var(--accent-dark);
+  }
+
+  .btn-block {
+    width: 100%;
+  }
+
+  @media (max-width: 480px) {
+    .auth-card {
+      padding: 25px;
+    }
+
+    .auth-card h2 {
+      font-size: 1.6rem;
+    }
+  }
+</style>
 {% endblock %}
+
+
+
+
+
+
+
+
+
+
+

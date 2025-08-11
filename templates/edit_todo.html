@@ -4,35 +4,112 @@
 {% block title %}Edit Task - Django ToDo App{% endblock %}
 
 {% block content %}
-  <div class="signup-login">
-    <div>
-      <h1>Hello {{ user|upper }}</h1>
-
-      <div class="signup-box scr">
-        <div class="heads">
-          <div class="heading">Edit your task name</div>
-          <div class="anca">
-            <a href="/signout"><i class="fa-solid fa-right-from-bracket"></i></a>
-          </div>
-        </div>
-
-        <form method="POST">
-          {% csrf_token %}
-          <input
-            type="text"
-            name="title"
-            required
-            class="todo-input inp"
-            placeholder="What is the task today?"
-            value="{{ obj.title }}"
-          />
-          <input class="submit-button" type="submit" value="Update Task" />
-        </form>
-      </div>
+<div class="page-center">
+  <div class="edit-card">
+    <div class="edit-header d-flex justify-content-between align-items-center mb-3">
+      <h2 class="mb-0">Hello <span class="username">{{ user|upper }}</span> 👋</h2>
+      <a href="/signout" class="btn btn-sm btn-outline-danger" title="Sign out">
+        <i class="fa-solid fa-right-from-bracket"></i> Sign out
+      </a>
     </div>
+
+    <h4 class="mb-4">Edit your task 📝</h4>
+
+    <form method="POST" class="edit-form">
+      {% csrf_token %}
+      <div class="mb-3">
+        <input
+          type="text"
+          name="title"
+          required
+          class="form-control form-control-lg"
+          placeholder="What is the task today?"
+          value="{{ obj.title }}"
+        />
+      </div>
+      <div class="d-grid">
+        <input
+          type="submit"
+          value="Update Task"
+          class="btn btn-accent btn-lg fw-bold"
+        />
+      </div>
+    </form>
   </div>
+</div>
+
+<style>
+  :root {
+    --accent: #ff9800; /* Orange for both light and dark */
+  }
+
+  .edit-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px 30px;
+    margin: auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    color: #222;
+    backdrop-filter: blur(10px);
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  .dark .edit-card {
+    background-color: rgba(20, 20, 20, 0.85);
+    color: #f0f0f0;
+  }
+
+  /* Username color styles */
+  .username {
+    color: #000; /* light mode black */
+    font-weight: bold;
+  }
+
+  .dark .username {
+    color: var(--accent); /* dark mode orange */
+  }
+
+  .btn-accent {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-accent:hover {
+    background-color: #e65100;
+  }
+
+  .edit-form input::placeholder {
+    color: #999;
+  }
+
+  .dark .btn-outline-danger {
+    color: #ddd;
+    border-color: #888;
+  }
+
+  @media (max-width: 500px) {
+    .edit-card {
+      padding: 25px !important;
+    }
+
+    .edit-header h2 {
+      font-size: 1.4rem;
+    }
+  }
+</style>
 {% endblock %}
 
 {% block scripts %}
-  <script src="{% static 'js/todo.js' %}"></script>
+<script src="{% static 'js/todo.js' %}"></script>
 {% endblock %}
+
+
+
+
+
+
+

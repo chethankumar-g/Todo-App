@@ -4,29 +4,138 @@
 {% block title %}Welcome - ToDo App{% endblock %}
 
 {% block content %}
-  <h1><i class="fas fa-check-circle"></i> Welcome to the ToDo App</h1>
-  <p>Manage your daily tasks with simplicity and efficiency.</p>
+<div class="home-container">
+  <h1 class="main-heading"><i class="fas fa-check-circle"></i> Welcome to the ToDo App</h1>
+  <p class="subtitle">Manage your daily tasks with simplicity and efficiency.</p>
 
-  <section class="info">
-    <h2><i class="fas fa-info-circle"></i> About ToDo Apps</h2>
-    <p>
-      ToDo applications are tools designed to help individuals manage their tasks and stay organized.
-      They're essential for personal productivity in both personal and professional environments.
-    </p>
+  <div class="info-sections">
+    <section class="info-card">
+      <h2><i class="fas fa-info-circle"></i> About ToDo Apps</h2>
+      <p>
+        ToDo applications are tools designed to help individuals manage their tasks and stay organized.
+        They're essential for productivity in both personal and professional environments.
+      </p>
+    </section>
 
-    <h3><i class="fas fa-history"></i> A Brief History</h3>
-    <p>
-      The concept of to-do lists dates back centuries, but digital versions emerged in the early 2000s.
-      Apps like Wunderlist, Todoist, and Microsoft To Do revolutionized task tracking.
-    </p>
+    <section class="info-card">
+      <h3><i class="fas fa-history"></i> A Brief History</h3>
+      <p>
+        The concept of to-do lists dates back centuries, but digital versions emerged in the early 2000s.
+        Apps like Wunderlist, Todoist, and Microsoft To Do revolutionized task tracking.
+      </p>
+    </section>
 
-    <h3><i class="fas fa-bolt"></i> Why Use a ToDo App?</h3>
-    <ul>
-      <li>Stay organized and focused.</li>
-      <li>Break down large goals into smaller tasks.</li>
-      <li>Track deadlines and priorities easily.</li>
-      <li>Access your tasks from any device.</li>
-    </ul>
+    <section class="info-card">
+      <h3><i class="fas fa-bolt"></i> Why Use a ToDo App?</h3>
+      <ul>
+        <li><i class="fas fa-check-circle text-success"></i> Stay organized and focused</li>
+        <li><i class="fas fa-check-circle text-success"></i> Break down large goals into smaller tasks</li>
+        <li><i class="fas fa-check-circle text-success"></i> Track deadlines and priorities easily</li>
+        <li><i class="fas fa-check-circle text-success"></i> Access your tasks from any device</li>
+      </ul>
+    </section>
+  </div>
 
-  </section>
+  <div class="text-center mt-5">
+    <a href="/signup" class="btn btn-primary btn-lg">Get Started</a>
+  </div>
+</div>
+
+<style>
+  .home-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .main-heading {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #333;
+  }
+
+  .dark .main-heading {
+    color: #f5f5f5;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+    color: #666;
+    margin-bottom: 40px;
+  }
+
+  .dark .subtitle {
+    color: #bbb;
+  }
+
+  .info-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .info-card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    text-align: left;
+  }
+
+  .dark .info-card {
+    background: rgba(255, 255, 255, 0.05);
+    color: #e0e0e0;
+  }
+
+  .info-card h2,
+  .info-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    color: #222;
+  }
+
+  .dark .info-card h2,
+  .dark .info-card h3 {
+    color: #fff;
+  }
+
+  .info-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  .dark .info-card p {
+    color: #ccc;
+  }
+
+  .info-card ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .info-card ul li {
+    margin-bottom: 12px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  @media (max-width: 768px) {
+    .main-heading {
+      font-size: 2.2rem;
+    }
+
+    .info-card {
+      padding: 20px;
+    }
+  }
+</style>
 {% endblock %}
+
+
+

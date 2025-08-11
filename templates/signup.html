@@ -4,39 +4,128 @@
 {% block title %}Sign Up - Django ToDo App{% endblock %}
 
 {% block content %}
-  <div class="signup-login">
-    <div class="signup-box">
-      <form method="POST">
-        {% csrf_token %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <form method="POST">
+      {% csrf_token %}
+      <h2 class="text-center mb-4"><i class="fas fa-user-plus"></i> Sign Up</h2>
+      <hr />
 
-        <div class="heading">Sign Up</div>
-        <div class="line"></div>
+      <div class="mb-3">
+        <label for="name" class="form-label"><strong>Username</strong></label>
+        <input type="text" id="name" name="name" class="form-control" required placeholder="Enter Your Full Name">
+      </div>
 
-        <div class="field">
-          <b>Username</b>
-          <input class="inp" type="text" name="name" required placeholder="Enter Your Full Name">
-        </div>
+      <div class="mb-3">
+        <label for="email" class="form-label"><strong>Email</strong></label>
+        <input type="email" id="email" name="email" class="form-control" required placeholder="Enter Your Email">
+      </div>
 
-        <div class="field">
-          <b>Email</b>
-          <input class="inp" type="email" name="email" required placeholder="Enter Your Email">
-        </div>
+      <div class="mb-4">
+        <label for="passwd" class="form-label"><strong>Password</strong></label>
+        <input type="password" id="passwd" name="passwd" class="form-control" required placeholder="Enter Password">
+      </div>
 
-        <div class="field">
-          <b>Password</b>
-          <input class="inp" type="password" name="passwd" required placeholder="Enter Password">
-        </div>
+      <div class="d-grid mb-3">
+        <input type="submit" value="Sign Up" class="btn btn-orange btn-block">
+      </div>
 
-        <div class="field">
-          <input class="submit-button" type="submit" value="Signup">
-        </div>
-
-        <div class="line"></div>
-        <div class="field" style="text-align: center;">
-          <b>Already have an account?</b><br>
-          <a class="anc" href="/login">Login</a>
-        </div>
-      </form>
-    </div>
+      <hr>
+      <p class="text-center mb-0">Already have an account?<br>
+        <a href="/login" class="text-decoration-none text-info fw-bold">Login here</a>
+      </p>
+    </form>
   </div>
+</div>
+
+<style>
+  .auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f6d365, #fda085);
+    padding: 20px;
+  }
+
+  body.dark .auth-wrapper {
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    background-color: #fff;
+    color: #111;
+    backdrop-filter: blur(16px);
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  .dark .auth-card {
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+  }
+
+  .auth-card input {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 1rem;
+    color: #111;
+    width: 100%;
+  }
+
+  .auth-card input::placeholder {
+    color: #888;
+  }
+
+  .dark .auth-card input {
+    background-color: #2a2a2a;
+    border: 1px solid #555;
+    color: #f0f0f0;
+  }
+
+  .dark .auth-card input::placeholder {
+    color: #aaa;
+  }
+
+  .btn-block {
+    width: 100%;
+  }
+
+  /* Orange button style */
+  .btn-orange {
+    background-color: #ff9800;
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+  }
+
+  .btn-orange:hover {
+    background-color: #e68900;
+  }
+
+  @media (max-width: 480px) {
+    .auth-card {
+      padding: 25px;
+    }
+
+    .auth-card h2 {
+      font-size: 1.6rem;
+    }
+  }
+</style>
 {% endblock %}
+
+
+
+
+
+
